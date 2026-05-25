@@ -6,30 +6,18 @@ KAFKA_TOPIC?=search.events
 PRODUCER_COUNT?=200
 PRODUCER_INTERVAL?=20ms
 
-.PHONY: build run fmt test lint check up down seed
-
-build:
-	go build $(CMD)
-
-run:
-	go run $(CMD)
-
-fmt:
-	gofmt -w .
-
-test:
-	go clean -cache -testcache && go test ./...
-
-lint:
-	golangci-lint run --fix
-
-check: fmt test lint
+.PHONY: build run check up down seed
 
 up:
 	docker compose -f $(COMPOSE_FILE) up -d --build
 
 down:
 	docker compose -f $(COMPOSE_FILE) down
+
+check:
+	gofmt -w .
+	go clean -cache -testcache && go test ./...
+	golangci-lint run --fix
 
 seed:
 	KAFKA_BROKERS=$(KAFKA_BROKERS) KAFKA_TOPIC=$(KAFKA_TOPIC) \

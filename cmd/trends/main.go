@@ -77,11 +77,14 @@ func main() {
 
 	ready := api.NewReadiness()
 	topHandler := api.NewTopHandler(cache, cfg.TopMaxN)
+	stoplistHandler := api.NewStoplistHandler(stopList)
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/healthz", api.HealthzHandler)
 	mux.HandleFunc("/readyz", ready.ReadyzHandler)
 	mux.HandleFunc("/api/v1/trends/top", topHandler)
+	mux.HandleFunc("/api/v1/admin/stoplist", stoplistHandler)
+	mux.HandleFunc("/api/v1/admin/stoplist/", stoplistHandler)
 
 	srv := &http.Server{
 		Addr:              cfg.HTTPAddr,
