@@ -10,8 +10,10 @@ import (
 	"syscall"
 	"time"
 
+	"wb_test/internal/aggregator"
 	"wb_test/internal/api"
 	"wb_test/internal/config"
+	"wb_test/internal/consumer"
 	"wb_test/internal/topcache"
 )
 
@@ -33,6 +35,37 @@ func main() {
 		slog.Error("top cache init failed", "err", err)
 		return
 	}
+	agg, err := aggregator.New(cfg.Window, cfg.Bucket)
+	if err != nil {
+		slog.Error("aggregator init failed", "err", err)
+		return
+	}
+
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+
+	go topcache.RunRefresher(ctx, agg, cache, cfg.TopRefresh)
+
+	consumerLogger := slog.Default().With("component", "consumer")
+	cons, err := consumer.New(consumer.Config{
+		Brokers: cfg.KafkaBrokers,
+		Topic:   cfg.KafkaTopic,
+		GroupID: cfg.KafkaGroupID,
+	}, agg, consumerLogger)
+	if err != nil {
+		slog.Error("consumer init failed", "err", err)
+		return
+	}
+	defer func() {
+		if err := cons.Close(); err != nil {
+			slog.Warn("consumer close failed", "err", err)
+		}
+	}()
+	go func() {
+		if err := cons.Run(ctx); err != nil {
+			slog.Error("consumer stopped", "err", err)
+		}
+	}()
 
 	ready := api.NewReadiness()
 	topHandler := api.NewTopHandler(cache, cfg.TopMaxN)
@@ -47,9 +80,6 @@ func main() {
 		Handler:           mux,
 		ReadHeaderTimeout: readHeaderTimeout,
 	}
-
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
-	defer stop()
 
 	errCh := make(chan error, 1)
 	go func() {

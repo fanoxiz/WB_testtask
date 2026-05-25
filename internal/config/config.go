@@ -7,12 +7,19 @@ import (
 	"os"
 	"strconv"
 	"strings"
+	"time"
 )
 
 type Config struct {
-	HTTPAddr string
-	LogLevel slog.Level
-	TopMaxN  int
+	HTTPAddr     string
+	LogLevel     slog.Level
+	TopMaxN      int
+	Window       time.Duration
+	Bucket       time.Duration
+	TopRefresh   time.Duration
+	KafkaBrokers []string
+	KafkaTopic   string
+	KafkaGroupID string
 }
 
 func Load() (Config, error) {
@@ -25,11 +32,44 @@ func Load() (Config, error) {
 	if err != nil {
 		return Config{}, err
 	}
+	windowSeconds, err := getEnvInt("WINDOW_SECONDS", 300)
+	if err != nil {
+		return Config{}, err
+	}
+	bucketSeconds, err := getEnvInt("BUCKET_SECONDS", 10)
+	if err != nil {
+		return Config{}, err
+	}
+	refreshSeconds, err := getEnvInt("TOP_REFRESH_SECONDS", 1)
+	if err != nil {
+		return Config{}, err
+	}
+
+	brokers := splitCSV(getEnv("KAFKA_BROKERS", "localhost:9092"))
+	if len(brokers) == 0 {
+		return Config{}, fmt.Errorf("KAFKA_BROKERS is empty")
+	}
+
+	topic := strings.TrimSpace(getEnv("KAFKA_TOPIC", "search.events"))
+	if topic == "" {
+		return Config{}, fmt.Errorf("KAFKA_TOPIC is empty")
+	}
+
+	groupID := strings.TrimSpace(getEnv("KAFKA_GROUP_ID", "trends-svc"))
+	if groupID == "" {
+		return Config{}, fmt.Errorf("KAFKA_GROUP_ID is empty")
+	}
 
 	return Config{
-		HTTPAddr: getEnv("HTTP_ADDR", ":8080"),
-		LogLevel: level,
-		TopMaxN:  topMaxN,
+		HTTPAddr:     getEnv("HTTP_ADDR", ":8080"),
+		LogLevel:     level,
+		TopMaxN:      topMaxN,
+		Window:       time.Duration(windowSeconds) * time.Second,
+		Bucket:       time.Duration(bucketSeconds) * time.Second,
+		TopRefresh:   time.Duration(refreshSeconds) * time.Second,
+		KafkaBrokers: brokers,
+		KafkaTopic:   topic,
+		KafkaGroupID: groupID,
 	}, nil
 }
 
@@ -47,6 +87,19 @@ func getEnv(key, def string) string {
 		return def
 	}
 	return val
+}
+
+func splitCSV(raw string) []string {
+	parts := strings.Split(raw, ",")
+	result := make([]string, 0, len(parts))
+	for _, part := range parts {
+		trimmed := strings.TrimSpace(part)
+		if trimmed == "" {
+			continue
+		}
+		result = append(result, trimmed)
+	}
+	return result
 }
 
 func getEnvInt(key string, def int) (int, error) {
