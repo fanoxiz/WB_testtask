@@ -11,9 +11,11 @@ import (
 	"time"
 
 	"wb_test/internal/aggregator"
+	"wb_test/internal/antifraud"
 	"wb_test/internal/api"
 	"wb_test/internal/config"
 	"wb_test/internal/consumer"
+	"wb_test/internal/stoplist"
 	"wb_test/internal/topcache"
 )
 
@@ -40,18 +42,24 @@ func main() {
 		slog.Error("aggregator init failed", "err", err)
 		return
 	}
+	stopList := stoplist.New(cfg.StoplistInit)
+	deduper, err := antifraud.New(cfg.Window, cfg.Bucket)
+	if err != nil {
+		slog.Error("antifraud init failed", "err", err)
+		return
+	}
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	go topcache.RunRefresher(ctx, agg, cache, cfg.TopRefresh)
+	go topcache.RunRefresher(ctx, agg, cache, cfg.TopRefresh, stopList)
 
 	consumerLogger := slog.Default().With("component", "consumer")
 	cons, err := consumer.New(consumer.Config{
 		Brokers: cfg.KafkaBrokers,
 		Topic:   cfg.KafkaTopic,
 		GroupID: cfg.KafkaGroupID,
-	}, agg, consumerLogger)
+	}, agg, deduper, consumerLogger)
 	if err != nil {
 		slog.Error("consumer init failed", "err", err)
 		return

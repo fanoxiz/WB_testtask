@@ -27,13 +27,18 @@ type Config struct {
 	MaxBytes int
 }
 
+type Deduper interface {
+	AllowAt(userID, query string, eventTime, now time.Time) bool
+}
+
 type Consumer struct {
 	reader *kafka.Reader
 	agg    *aggregator.Aggregator
+	dedup  Deduper
 	logger *slog.Logger
 }
 
-func New(cfg Config, agg *aggregator.Aggregator, logger *slog.Logger) (*Consumer, error) {
+func New(cfg Config, agg *aggregator.Aggregator, deduper Deduper, logger *slog.Logger) (*Consumer, error) {
 	if agg == nil {
 		return nil, errors.New("aggregator is nil")
 	}
@@ -67,6 +72,7 @@ func New(cfg Config, agg *aggregator.Aggregator, logger *slog.Logger) (*Consumer
 	return &Consumer{
 		reader: reader,
 		agg:    agg,
+		dedup:  deduper,
 		logger: logger,
 	}, nil
 }
@@ -112,6 +118,12 @@ func (c *Consumer) handleMessage(msg kafka.Message) error {
 			eventTime = msg.Time
 		} else {
 			eventTime = now
+		}
+	}
+
+	if c.dedup != nil {
+		if !c.dedup.AllowAt(evt.UserID, query, eventTime, now) {
+			return nil
 		}
 	}
 

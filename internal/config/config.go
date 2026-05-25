@@ -20,6 +20,7 @@ type Config struct {
 	KafkaBrokers []string
 	KafkaTopic   string
 	KafkaGroupID string
+	StoplistInit []string
 }
 
 func Load() (Config, error) {
@@ -60,6 +61,8 @@ func Load() (Config, error) {
 		return Config{}, fmt.Errorf("KAFKA_GROUP_ID is empty")
 	}
 
+	stoplistInit := splitCSV(getEnv("STOPLIST_INITIAL", ""))
+
 	return Config{
 		HTTPAddr:     getEnv("HTTP_ADDR", ":8080"),
 		LogLevel:     level,
@@ -70,6 +73,7 @@ func Load() (Config, error) {
 		KafkaBrokers: brokers,
 		KafkaTopic:   topic,
 		KafkaGroupID: groupID,
+		StoplistInit: stoplistInit,
 	}, nil
 }
 
