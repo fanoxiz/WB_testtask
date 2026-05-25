@@ -13,21 +13,21 @@ func TestAggregatorComputeTop(t *testing.T) {
 
 	now := time.Date(2026, time.May, 25, 12, 0, 0, 0, time.UTC)
 
-	agg.AddAt("apple", now, now)
-	agg.AddAt("banana", now, now)
-	agg.AddAt("apple", now.Add(-1*time.Second), now)
+	agg.AddAt("smth1", now, now)
+	agg.AddAt("smth2", now, now)
+	agg.AddAt("smth1", now.Add(-1*time.Second), now)
 
 	got := agg.ComputeTopAt(2, now)
 	if len(got) != 2 {
 		t.Fatalf("ComputeTopAt() len = %d, want 2", len(got))
 	}
 
-	if got[0].Query != "apple" || got[0].Count != 2 {
-		t.Fatalf("top[0] = %+v, want apple:2", got[0])
+	if got[0].Query != "smth1" || got[0].Count != 2 {
+		t.Fatalf("top[0] = %+v, want smth1:2", got[0])
 	}
 
-	if got[1].Query != "banana" || got[1].Count != 1 {
-		t.Fatalf("top[1] = %+v, want banana:1", got[1])
+	if got[1].Query != "smth2" || got[1].Count != 1 {
+		t.Fatalf("top[1] = %+v, want smth2:1", got[1])
 	}
 }
 

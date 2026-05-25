@@ -5,12 +5,14 @@ import (
 	"log"
 	"log/slog"
 	"os"
+	"strconv"
 	"strings"
 )
 
 type Config struct {
 	HTTPAddr string
 	LogLevel slog.Level
+	TopMaxN  int
 }
 
 func Load() (Config, error) {
@@ -19,9 +21,15 @@ func Load() (Config, error) {
 		return Config{}, err
 	}
 
+	topMaxN, err := getEnvInt("TOP_MAX_N", 100)
+	if err != nil {
+		return Config{}, err
+	}
+
 	return Config{
 		HTTPAddr: getEnv("HTTP_ADDR", ":8080"),
 		LogLevel: level,
+		TopMaxN:  topMaxN,
 	}, nil
 }
 
@@ -39,6 +47,18 @@ func getEnv(key, def string) string {
 		return def
 	}
 	return val
+}
+
+func getEnvInt(key string, def int) (int, error) {
+	val := strings.TrimSpace(os.Getenv(key))
+	if val == "" {
+		return def, nil
+	}
+	parsed, err := strconv.Atoi(val)
+	if err != nil || parsed <= 0 {
+		return 0, fmt.Errorf("invalid %s: %q", key, val)
+	}
+	return parsed, nil
 }
 
 func parseLogLevel(raw string) (slog.Level, error) {

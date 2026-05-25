@@ -12,6 +12,7 @@ import (
 
 	"wb_test/internal/api"
 	"wb_test/internal/config"
+	"wb_test/internal/topcache"
 )
 
 const (
@@ -27,11 +28,19 @@ func main() {
 	}))
 	slog.SetDefault(logger)
 
+	cache, err := topcache.New(cfg.TopMaxN)
+	if err != nil {
+		slog.Error("top cache init failed", "err", err)
+		return
+	}
+
 	ready := api.NewReadiness()
+	topHandler := api.NewTopHandler(cache, cfg.TopMaxN)
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/healthz", api.HealthzHandler)
 	mux.HandleFunc("/readyz", ready.ReadyzHandler)
+	mux.HandleFunc("/api/v1/trends/top", topHandler)
 
 	srv := &http.Server{
 		Addr:              cfg.HTTPAddr,
