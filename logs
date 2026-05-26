@@ -1,0 +1,297 @@
+suntsovserg@SMagicBook16:/mnt/c/MIPT/WB_test$ make load
+go test ./internal/api -run=^$ -bench=BenchmarkTopHandlerHTTP -benchmem -count=1
+goos: linux
+goarch: amd64
+pkg: wb_test/internal/api
+cpu: AMD Ryzen 5 5600H with Radeon Graphics
+BenchmarkTopHandlerHTTP/size/1000/n/10/par/1-6             28944             41363 ns/op           10290 B/op         95 allocs/op
+BenchmarkTopHandlerHTTP/size/1000/n/10/par/2-6             25250             52108 ns/op           10373 B/op         95 allocs/op
+BenchmarkTopHandlerHTTP/size/1000/n/10/par/4-6             23631             47709 ns/op           11820 B/op        102 allocs/op
+BenchmarkTopHandlerHTTP/size/1000/n/10/par/8-6             19418             57225 ns/op           12678 B/op        105 allocs/op
+BenchmarkTopHandlerHTTP/size/1000/n/50/par/1-6             30993             32869 ns/op           11192 B/op         95 allocs/op
+BenchmarkTopHandlerHTTP/size/1000/n/50/par/2-6             33919             32120 ns/op           11929 B/op         98 allocs/op
+BenchmarkTopHandlerHTTP/size/1000/n/50/par/4-6             31256             37917 ns/op           12929 B/op        102 allocs/op
+BenchmarkTopHandlerHTTP/size/1000/n/50/par/8-6             28092             43210 ns/op           13761 B/op        105 allocs/op
+BenchmarkTopHandlerHTTP/size/1000/n/100/par/1-6            35163             40421 ns/op           11912 B/op         94 allocs/op
+BenchmarkTopHandlerHTTP/size/1000/n/100/par/2-6            33000             34558 ns/op           13270 B/op        100 allocs/op
+BenchmarkTopHandlerHTTP/size/1000/n/100/par/4-6            29994             40635 ns/op           14380 B/op        104 allocs/op
+BenchmarkTopHandlerHTTP/size/1000/n/100/par/8-6            25237             46825 ns/op           15338 B/op        107 allocs/op
+BenchmarkTopHandlerHTTP/size/5000/n/10/par/1-6             38287             30652 ns/op           10101 B/op         94 allocs/op
+BenchmarkTopHandlerHTTP/size/5000/n/10/par/2-6             35514             32669 ns/op           10968 B/op         98 allocs/op
+BenchmarkTopHandlerHTTP/size/5000/n/10/par/4-6             31773             36051 ns/op           11817 B/op        102 allocs/op
+BenchmarkTopHandlerHTTP/size/5000/n/10/par/8-6             30412             49096 ns/op           12416 B/op        104 allocs/op
+BenchmarkTopHandlerHTTP/size/5000/n/50/par/1-6             36382             31837 ns/op           11183 B/op         95 allocs/op
+BenchmarkTopHandlerHTTP/size/5000/n/50/par/2-6             34902             32763 ns/op           11889 B/op         98 allocs/op
+BenchmarkTopHandlerHTTP/size/5000/n/50/par/4-6             31501             39251 ns/op           12932 B/op        102 allocs/op
+BenchmarkTopHandlerHTTP/size/5000/n/50/par/8-6             28250             42032 ns/op           13691 B/op        104 allocs/op
+BenchmarkTopHandlerHTTP/size/5000/n/100/par/1-6            35407             34289 ns/op           12450 B/op         96 allocs/op
+BenchmarkTopHandlerHTTP/size/5000/n/100/par/2-6            32528             35982 ns/op           13255 B/op        100 allocs/op
+BenchmarkTopHandlerHTTP/size/5000/n/100/par/4-6            28239             50531 ns/op           14031 B/op        102 allocs/op
+BenchmarkTopHandlerHTTP/size/5000/n/100/par/8-6            24927             44013 ns/op           15102 B/op        107 allocs/op
+BenchmarkTopHandlerHTTP/size/10000/n/10/par/1-6            35626             31801 ns/op           10122 B/op         94 allocs/op
+BenchmarkTopHandlerHTTP/size/10000/n/10/par/2-6            36753             33831 ns/op           10954 B/op         98 allocs/op
+BenchmarkTopHandlerHTTP/size/10000/n/10/par/4-6            30669             38893 ns/op           11912 B/op        102 allocs/op
+BenchmarkTopHandlerHTTP/size/10000/n/10/par/8-6            30232             38794 ns/op           12630 B/op        105 allocs/op
+BenchmarkTopHandlerHTTP/size/10000/n/50/par/1-6            35377             33538 ns/op           11112 B/op         94 allocs/op
+BenchmarkTopHandlerHTTP/size/10000/n/50/par/2-6            36181             39786 ns/op           11617 B/op         96 allocs/op
+BenchmarkTopHandlerHTTP/size/10000/n/50/par/4-6            27786             39352 ns/op           13033 B/op        102 allocs/op
+BenchmarkTopHandlerHTTP/size/10000/n/50/par/8-6            29262             40900 ns/op           13744 B/op        105 allocs/op
+BenchmarkTopHandlerHTTP/size/10000/n/100/par/1-6           34390             34365 ns/op           12533 B/op         96 allocs/op
+BenchmarkTopHandlerHTTP/size/10000/n/100/par/2-6           31927             36941 ns/op           13359 B/op        100 allocs/op
+BenchmarkTopHandlerHTTP/size/10000/n/100/par/4-6           27716             42727 ns/op           14514 B/op        104 allocs/op
+BenchmarkTopHandlerHTTP/size/10000/n/100/par/8-6           26852             45244 ns/op           15282 B/op        108 allocs/op
+PASS
+ok      wb_test/internal/api    63.029s
+
+suntsovserg@SMagicBook16:/mnt/c/MIPT/WB_test$ make bench
+go test ./... -run=^$ -bench="BenchmarkAggregatorAddParallel|BenchmarkAggregatorComputeTop|BenchmarkRefresherStoreSnapshot|BenchmarkTopHandler|BenchmarkConsumerHandleMessage" -benchmem -count=1
+?       wb_test/cmd/trends      [no test files]
+goos: linux
+goarch: amd64
+pkg: wb_test/internal/aggregator
+cpu: AMD Ryzen 5 5600H with Radeon Graphics
+BenchmarkAggregatorComputeTop/profile/S_10s/mode/low/n/10-6                83398             13075 ns/op            2040 B/op         33 allocs/op
+BenchmarkAggregatorComputeTop/profile/S_10s/mode/low/n/50-6                90561             13153 ns/op            2040 B/op         33 allocs/op
+BenchmarkAggregatorComputeTop/profile/S_10s/mode/low/n/100-6               89829             13036 ns/op            2040 B/op         33 allocs/op
+BenchmarkAggregatorComputeTop/profile/S_10s/mode/high/n/10-6               26169             39685 ns/op            9362 B/op         84 allocs/op
+BenchmarkAggregatorComputeTop/profile/S_10s/mode/high/n/50-6               26750             46885 ns/op           15578 B/op        189 allocs/op
+BenchmarkAggregatorComputeTop/profile/S_10s/mode/high/n/100-6              22218             51484 ns/op           21832 B/op        222 allocs/op
+BenchmarkAggregatorComputeTop/profile/S_1s/mode/low/n/10-6                 46897             24178 ns/op            2040 B/op         33 allocs/op
+BenchmarkAggregatorComputeTop/profile/S_1s/mode/low/n/50-6                 43970             23976 ns/op            2040 B/op         33 allocs/op
+BenchmarkAggregatorComputeTop/profile/S_1s/mode/low/n/100-6                53286             22851 ns/op            2040 B/op         33 allocs/op
+BenchmarkAggregatorComputeTop/profile/S_1s/mode/high/n/10-6                29810             38051 ns/op            9365 B/op         84 allocs/op
+BenchmarkAggregatorComputeTop/profile/S_1s/mode/high/n/50-6                23997             50976 ns/op           15578 B/op        189 allocs/op
+BenchmarkAggregatorComputeTop/profile/S_1s/mode/high/n/100-6               21742             57213 ns/op           21832 B/op        222 allocs/op
+BenchmarkAggregatorComputeTop/profile/M_10s/mode/low/n/10-6               118039              9370 ns/op            2040 B/op         33 allocs/op
+BenchmarkAggregatorComputeTop/profile/M_10s/mode/low/n/50-6               121058              9722 ns/op            2040 B/op         33 allocs/op
+BenchmarkAggregatorComputeTop/profile/M_10s/mode/low/n/100-6              123302             10134 ns/op            2040 B/op         33 allocs/op
+BenchmarkAggregatorComputeTop/profile/M_10s/mode/high/n/10-6                 289           3939443 ns/op          878183 B/op        247 allocs/op
+BenchmarkAggregatorComputeTop/profile/M_10s/mode/high/n/50-6                 298           3870205 ns/op          893240 B/op        721 allocs/op
+BenchmarkAggregatorComputeTop/profile/M_10s/mode/high/n/100-6                304           3995883 ns/op          910511 B/op       1212 allocs/op
+BenchmarkAggregatorComputeTop/profile/M_1s/mode/low/n/10-6                 18294             65875 ns/op            2040 B/op         33 allocs/op
+BenchmarkAggregatorComputeTop/profile/M_1s/mode/low/n/50-6                 17548             66971 ns/op            2040 B/op         33 allocs/op
+BenchmarkAggregatorComputeTop/profile/M_1s/mode/low/n/100-6                17595             66135 ns/op            2040 B/op         33 allocs/op
+BenchmarkAggregatorComputeTop/profile/M_1s/mode/high/n/10-6                  260           4693211 ns/op          878167 B/op        246 allocs/op
+BenchmarkAggregatorComputeTop/profile/M_1s/mode/high/n/50-6                  272           4355150 ns/op          893257 B/op        722 allocs/op
+BenchmarkAggregatorComputeTop/profile/M_1s/mode/high/n/100-6                 255           4525267 ns/op          910508 B/op       1212 allocs/op
+BenchmarkAggregatorComputeTop/profile/L_10s/mode/low/n/10-6               113250             10193 ns/op            2040 B/op         33 allocs/op
+BenchmarkAggregatorComputeTop/profile/L_10s/mode/low/n/50-6               111754             10090 ns/op            2040 B/op         33 allocs/op
+BenchmarkAggregatorComputeTop/profile/L_10s/mode/low/n/100-6              116715              9906 ns/op            2040 B/op         33 allocs/op
+BenchmarkAggregatorComputeTop/profile/L_10s/mode/high/n/10-6                  19          53604858 ns/op         6995584 B/op        747 allocs/op
+BenchmarkAggregatorComputeTop/profile/L_10s/mode/high/n/50-6                  19          74375158 ns/op         7014664 B/op       1388 allocs/op
+BenchmarkAggregatorComputeTop/profile/L_10s/mode/high/n/100-6                 22          57172000 ns/op         7037704 B/op       2121 allocs/op
+BenchmarkAggregatorComputeTop/profile/L_1s/mode/low/n/10-6                 18424             65686 ns/op            2040 B/op         33 allocs/op
+BenchmarkAggregatorComputeTop/profile/L_1s/mode/low/n/50-6                 18792             65605 ns/op            2040 B/op         33 allocs/op
+BenchmarkAggregatorComputeTop/profile/L_1s/mode/low/n/100-6                18662             65385 ns/op            2040 B/op         33 allocs/op
+BenchmarkAggregatorComputeTop/profile/L_1s/mode/high/n/10-6                   19          58117395 ns/op         6995549 B/op        746 allocs/op
+BenchmarkAggregatorComputeTop/profile/L_1s/mode/high/n/50-6                   16          68368156 ns/op         7015000 B/op       1402 allocs/op
+BenchmarkAggregatorComputeTop/profile/L_1s/mode/high/n/100-6                  22          61633944 ns/op         7037791 B/op       2124 allocs/op
+BenchmarkAggregatorAddParallel/profile/S_10s/mode/low-6                 65841267                17.84 ns/op            0 B/op          0 allocs/op
+BenchmarkAggregatorAddParallel/profile/S_10s/mode/high-6                73874030                17.06 ns/op            0 B/op          0 allocs/op
+BenchmarkAggregatorAddParallel/profile/S_1s/mode/low-6                  73944255                15.88 ns/op            0 B/op          0 allocs/op
+BenchmarkAggregatorAddParallel/profile/S_1s/mode/high-6                 74053284                14.92 ns/op            0 B/op          0 allocs/op
+BenchmarkAggregatorAddParallel/profile/M_10s/mode/low-6                 65523975                16.82 ns/op            0 B/op          0 allocs/op
+BenchmarkAggregatorAddParallel/profile/M_10s/mode/high-6                61570586                22.37 ns/op            0 B/op          0 allocs/op
+BenchmarkAggregatorAddParallel/profile/M_1s/mode/low-6                  73611240                15.31 ns/op            0 B/op          0 allocs/op
+BenchmarkAggregatorAddParallel/profile/M_1s/mode/high-6                 82448481                14.84 ns/op            0 B/op          0 allocs/op
+BenchmarkAggregatorAddParallel/profile/L_10s/mode/low-6                 58923865                19.08 ns/op            0 B/op          0 allocs/op
+BenchmarkAggregatorAddParallel/profile/L_10s/mode/high-6                42348529                30.11 ns/op            1 B/op          0 allocs/op
+BenchmarkAggregatorAddParallel/profile/L_1s/mode/low-6                  90438087                14.51 ns/op            0 B/op          0 allocs/op
+BenchmarkAggregatorAddParallel/profile/L_1s/mode/high-6                 37065343                27.84 ns/op            1 B/op          0 allocs/op
+PASS
+ok      wb_test/internal/aggregator     83.262s
+PASS
+ok      wb_test/internal/antifraud      0.008s
+goos: linux
+goarch: amd64
+pkg: wb_test/internal/api
+cpu: AMD Ryzen 5 5600H with Radeon Graphics
+BenchmarkTopHandler/size/1000/n/10/par/1-6                695169              1658 ns/op            2316 B/op         20 allocs/op
+BenchmarkTopHandler/size/1000/n/10/par/2-6                780080              1635 ns/op            2316 B/op         20 allocs/op
+BenchmarkTopHandler/size/1000/n/10/par/4-6                762706              1708 ns/op            2317 B/op         20 allocs/op
+BenchmarkTopHandler/size/1000/n/10/par/8-6                615874              1696 ns/op            2316 B/op         20 allocs/op
+BenchmarkTopHandler/size/1000/n/50/par/1-6                311955              3494 ns/op            4777 B/op         20 allocs/op
+BenchmarkTopHandler/size/1000/n/50/par/2-6                354234              3512 ns/op            4777 B/op         20 allocs/op
+BenchmarkTopHandler/size/1000/n/50/par/4-6                365344              3567 ns/op            4778 B/op         20 allocs/op
+BenchmarkTopHandler/size/1000/n/50/par/8-6                315811              4520 ns/op            4778 B/op         20 allocs/op
+BenchmarkTopHandler/size/1000/n/100/par/1-6               206574              5545 ns/op            7876 B/op         20 allocs/op
+BenchmarkTopHandler/size/1000/n/100/par/2-6               220387              5713 ns/op            7876 B/op         20 allocs/op
+BenchmarkTopHandler/size/1000/n/100/par/4-6               190040              5526 ns/op            7879 B/op         20 allocs/op
+BenchmarkTopHandler/size/1000/n/100/par/8-6               220905              5524 ns/op            7884 B/op         20 allocs/op
+BenchmarkTopHandler/size/5000/n/10/par/1-6                729326              1726 ns/op            2316 B/op         20 allocs/op
+BenchmarkTopHandler/size/5000/n/10/par/2-6                699505              1626 ns/op            2317 B/op         20 allocs/op
+BenchmarkTopHandler/size/5000/n/10/par/4-6                662335              1585 ns/op            2317 B/op         20 allocs/op
+BenchmarkTopHandler/size/5000/n/10/par/8-6                698884              1839 ns/op            2316 B/op         20 allocs/op
+BenchmarkTopHandler/size/5000/n/50/par/1-6                238914              5151 ns/op            4772 B/op         20 allocs/op
+BenchmarkTopHandler/size/5000/n/50/par/2-6                316198              3477 ns/op            4778 B/op         20 allocs/op
+BenchmarkTopHandler/size/5000/n/50/par/4-6                327058              3452 ns/op            4778 B/op         20 allocs/op
+BenchmarkTopHandler/size/5000/n/50/par/8-6                330618              3495 ns/op            4780 B/op         20 allocs/op
+BenchmarkTopHandler/size/5000/n/100/par/1-6               179074              5810 ns/op            7876 B/op         20 allocs/op
+BenchmarkTopHandler/size/5000/n/100/par/2-6               186960              5675 ns/op            7879 B/op         20 allocs/op
+BenchmarkTopHandler/size/5000/n/100/par/4-6               228268              5730 ns/op            7878 B/op         20 allocs/op
+BenchmarkTopHandler/size/5000/n/100/par/8-6               204759              5756 ns/op            7885 B/op         20 allocs/op
+BenchmarkTopHandler/size/10000/n/10/par/1-6               641677              1828 ns/op            2317 B/op         20 allocs/op
+BenchmarkTopHandler/size/10000/n/10/par/2-6               631586              1814 ns/op            2316 B/op         20 allocs/op
+BenchmarkTopHandler/size/10000/n/10/par/4-6               454599              2506 ns/op            2315 B/op         20 allocs/op
+BenchmarkTopHandler/size/10000/n/10/par/8-6               649039              1811 ns/op            2317 B/op         20 allocs/op
+BenchmarkTopHandler/size/10000/n/50/par/1-6               306244              3897 ns/op            4778 B/op         20 allocs/op
+BenchmarkTopHandler/size/10000/n/50/par/2-6               331786              3673 ns/op            4779 B/op         20 allocs/op
+BenchmarkTopHandler/size/10000/n/50/par/4-6               358327              3537 ns/op            4781 B/op         20 allocs/op
+BenchmarkTopHandler/size/10000/n/50/par/8-6               337036              3634 ns/op            4781 B/op         20 allocs/op
+BenchmarkTopHandler/size/10000/n/100/par/1-6              192139              6038 ns/op            7878 B/op         20 allocs/op
+BenchmarkTopHandler/size/10000/n/100/par/2-6              197210              5989 ns/op            7881 B/op         20 allocs/op
+BenchmarkTopHandler/size/10000/n/100/par/4-6              182853              6055 ns/op            7888 B/op         20 allocs/op
+BenchmarkTopHandler/size/10000/n/100/par/8-6              185871              8301 ns/op            7891 B/op         20 allocs/op
+BenchmarkTopHandlerHTTP/size/1000/n/10/par/1-6             39000             32976 ns/op           10276 B/op         95 allocs/op
+BenchmarkTopHandlerHTTP/size/1000/n/10/par/2-6             37024             33731 ns/op           11000 B/op         99 allocs/op
+BenchmarkTopHandlerHTTP/size/1000/n/10/par/4-6             32541             35901 ns/op           11825 B/op        102 allocs/op
+BenchmarkTopHandlerHTTP/size/1000/n/10/par/8-6             27556             40538 ns/op           12702 B/op        105 allocs/op
+BenchmarkTopHandlerHTTP/size/1000/n/50/par/1-6             36099             33401 ns/op           11224 B/op         95 allocs/op
+BenchmarkTopHandlerHTTP/size/1000/n/50/par/2-6             34690             32607 ns/op           11890 B/op         98 allocs/op
+BenchmarkTopHandlerHTTP/size/1000/n/50/par/4-6             32260             48671 ns/op           12600 B/op        100 allocs/op
+BenchmarkTopHandlerHTTP/size/1000/n/50/par/8-6             26784             43522 ns/op           13802 B/op        105 allocs/op
+BenchmarkTopHandlerHTTP/size/1000/n/100/par/1-6            35487             34372 ns/op           12477 B/op         96 allocs/op
+BenchmarkTopHandlerHTTP/size/1000/n/100/par/2-6            33224             35723 ns/op           13261 B/op        100 allocs/op
+BenchmarkTopHandlerHTTP/size/1000/n/100/par/4-6            29312             39296 ns/op           14184 B/op        104 allocs/op
+BenchmarkTopHandlerHTTP/size/1000/n/100/par/8-6            25338             44012 ns/op           15247 B/op        107 allocs/op
+BenchmarkTopHandlerHTTP/size/5000/n/10/par/1-6             36792             33812 ns/op           10032 B/op         94 allocs/op
+BenchmarkTopHandlerHTTP/size/5000/n/10/par/2-6             36228             44190 ns/op           10145 B/op         94 allocs/op
+BenchmarkTopHandlerHTTP/size/5000/n/10/par/4-6             27862             36878 ns/op           11822 B/op        102 allocs/op
+BenchmarkTopHandlerHTTP/size/5000/n/10/par/8-6             27806             42771 ns/op           12716 B/op        105 allocs/op
+BenchmarkTopHandlerHTTP/size/5000/n/50/par/1-6             34774             33993 ns/op           11139 B/op         94 allocs/op
+BenchmarkTopHandlerHTTP/size/5000/n/50/par/2-6             34226             34511 ns/op           11954 B/op         98 allocs/op
+BenchmarkTopHandlerHTTP/size/5000/n/50/par/4-6             31024             37709 ns/op           12846 B/op        102 allocs/op
+BenchmarkTopHandlerHTTP/size/5000/n/50/par/8-6             27710             42972 ns/op           13706 B/op        104 allocs/op
+BenchmarkTopHandlerHTTP/size/5000/n/100/par/1-6            33445             35571 ns/op           12343 B/op         96 allocs/op
+BenchmarkTopHandlerHTTP/size/5000/n/100/par/2-6            26320             46817 ns/op           12646 B/op         97 allocs/op
+BenchmarkTopHandlerHTTP/size/5000/n/100/par/4-6            28035             42677 ns/op           14333 B/op        104 allocs/op
+BenchmarkTopHandlerHTTP/size/5000/n/100/par/8-6            25842             45735 ns/op           15401 B/op        108 allocs/op
+BenchmarkTopHandlerHTTP/size/10000/n/10/par/1-6            37177             31502 ns/op           10140 B/op         95 allocs/op
+BenchmarkTopHandlerHTTP/size/10000/n/10/par/2-6            36031             35300 ns/op           11003 B/op         98 allocs/op
+BenchmarkTopHandlerHTTP/size/10000/n/10/par/4-6            32524             37807 ns/op           11937 B/op        102 allocs/op
+BenchmarkTopHandlerHTTP/size/10000/n/10/par/8-6            30512             39770 ns/op           12825 B/op        106 allocs/op
+BenchmarkTopHandlerHTTP/size/10000/n/50/par/1-6            35674             39948 ns/op           10595 B/op         92 allocs/op
+BenchmarkTopHandlerHTTP/size/10000/n/50/par/2-6            32818             34060 ns/op           11989 B/op         98 allocs/op
+BenchmarkTopHandlerHTTP/size/10000/n/50/par/4-6            29227             40467 ns/op           12932 B/op        102 allocs/op
+BenchmarkTopHandlerHTTP/size/10000/n/50/par/8-6            29625             42774 ns/op           13784 B/op        105 allocs/op
+BenchmarkTopHandlerHTTP/size/10000/n/100/par/1-6           33152             35421 ns/op           12489 B/op         96 allocs/op
+BenchmarkTopHandlerHTTP/size/10000/n/100/par/2-6           32265             36221 ns/op           13456 B/op        100 allocs/op
+BenchmarkTopHandlerHTTP/size/10000/n/100/par/4-6           27835             43545 ns/op           14523 B/op        105 allocs/op
+BenchmarkTopHandlerHTTP/size/10000/n/100/par/8-6           24626             59050 ns/op           14918 B/op        106 allocs/op
+PASS
+ok      wb_test/internal/api    109.290s
+?       wb_test/internal/benchdata      [no test files]
+?       wb_test/internal/config [no test files]
+goos: linux
+goarch: amd64
+pkg: wb_test/internal/consumer
+cpu: AMD Ryzen 5 5600H with Radeon Graphics
+BenchmarkConsumerHandleMessage/profile/S_10s/mode/low/dedup/hit-6                 728451              1728 ns/op             344 B/op          8 allocs/op
+BenchmarkConsumerHandleMessage/profile/S_10s/mode/low/dedup/miss-6                530725              2650 ns/op             509 B/op          8 allocs/op
+BenchmarkConsumerHandleMessage/profile/S_10s/mode/high/dedup/hit-6                725652              1728 ns/op             344 B/op          8 allocs/op
+BenchmarkConsumerHandleMessage/profile/S_10s/mode/high/dedup/miss-6               521419              2584 ns/op             512 B/op          8 allocs/op
+BenchmarkConsumerHandleMessage/profile/S_1s/mode/low/dedup/hit-6                  716337              1713 ns/op             344 B/op          8 allocs/op
+BenchmarkConsumerHandleMessage/profile/S_1s/mode/low/dedup/miss-6                 503858              2521 ns/op             453 B/op          8 allocs/op
+BenchmarkConsumerHandleMessage/profile/S_1s/mode/high/dedup/hit-6                 532428              2080 ns/op             344 B/op          8 allocs/op
+BenchmarkConsumerHandleMessage/profile/S_1s/mode/high/dedup/miss-6                523881              2467 ns/op             462 B/op          8 allocs/op
+BenchmarkConsumerHandleMessage/profile/M_10s/mode/low/dedup/hit-6                 675754              1748 ns/op             344 B/op          8 allocs/op
+BenchmarkConsumerHandleMessage/profile/M_10s/mode/low/dedup/miss-6                548000              2629 ns/op             504 B/op          8 allocs/op
+BenchmarkConsumerHandleMessage/profile/M_10s/mode/high/dedup/hit-6                748231              1775 ns/op             344 B/op          8 allocs/op
+BenchmarkConsumerHandleMessage/profile/M_10s/mode/high/dedup/miss-6               419229              2418 ns/op             470 B/op          8 allocs/op
+BenchmarkConsumerHandleMessage/profile/M_1s/mode/low/dedup/hit-6                  714063              1708 ns/op             344 B/op          8 allocs/op
+BenchmarkConsumerHandleMessage/profile/M_1s/mode/low/dedup/miss-6                 502863              2802 ns/op             453 B/op          8 allocs/op
+BenchmarkConsumerHandleMessage/profile/M_1s/mode/high/dedup/hit-6                 749924              1695 ns/op             344 B/op          8 allocs/op
+BenchmarkConsumerHandleMessage/profile/M_1s/mode/high/dedup/miss-6                528934              2430 ns/op             473 B/op          8 allocs/op
+BenchmarkConsumerHandleMessage/profile/L_10s/mode/low/dedup/hit-6                 682459              1827 ns/op             344 B/op          8 allocs/op
+BenchmarkConsumerHandleMessage/profile/L_10s/mode/low/dedup/miss-6                471664              3070 ns/op             530 B/op          8 allocs/op
+BenchmarkConsumerHandleMessage/profile/L_10s/mode/high/dedup/hit-6                789668              1798 ns/op             344 B/op          8 allocs/op
+BenchmarkConsumerHandleMessage/profile/L_10s/mode/high/dedup/miss-6               453355              2886 ns/op             532 B/op          8 allocs/op
+BenchmarkConsumerHandleMessage/profile/L_1s/mode/low/dedup/hit-6                  628286              2031 ns/op             344 B/op          8 allocs/op
+BenchmarkConsumerHandleMessage/profile/L_1s/mode/low/dedup/miss-6                 523172              2552 ns/op             460 B/op          8 allocs/op
+BenchmarkConsumerHandleMessage/profile/L_1s/mode/high/dedup/hit-6                 811471              1712 ns/op             344 B/op          8 allocs/op
+BenchmarkConsumerHandleMessage/profile/L_1s/mode/high/dedup/miss-6                549492              2588 ns/op             523 B/op          8 allocs/op
+PASS
+ok      wb_test/internal/consumer       41.136s
+PASS
+ok      wb_test/internal/domain 0.008s
+PASS
+ok      wb_test/internal/stoplist       0.008s
+goos: linux
+goarch: amd64
+pkg: wb_test/internal/topcache
+cpu: AMD Ryzen 5 5600H with Radeon Graphics
+BenchmarkRefresherStoreSnapshot/profile/S_10s/mode/low/n/10/filter/off-6                   80439             14739 ns/op            2328 B/op         35 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/S_10s/mode/low/n/10/filter/on-6                    75390             16148 ns/op            2712 B/op         46 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/S_10s/mode/low/n/50/filter/off-6                   81294             15342 ns/op            2328 B/op         35 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/S_10s/mode/low/n/50/filter/on-6                    74420             16334 ns/op            2712 B/op         46 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/S_10s/mode/low/n/100/filter/off-6                  80319             14621 ns/op            2328 B/op         35 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/S_10s/mode/low/n/100/filter/on-6                   75984             15676 ns/op            2712 B/op         46 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/S_10s/mode/high/n/10/filter/off-6                  25906             45243 ns/op            9645 B/op         85 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/S_10s/mode/high/n/10/filter/on-6                   25401             46618 ns/op           10047 B/op         96 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/S_10s/mode/high/n/50/filter/off-6                  20437             58539 ns/op           16901 B/op        191 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/S_10s/mode/high/n/50/filter/on-6                   19000             63407 ns/op           18854 B/op        242 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/S_10s/mode/high/n/100/filter/off-6                 18663             67009 ns/op           24568 B/op        224 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/S_10s/mode/high/n/100/filter/on-6                  15367             73038 ns/op           28472 B/op        325 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/S_1s/mode/low/n/10/filter/off-6                    29337             40899 ns/op            2328 B/op         35 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/S_1s/mode/low/n/10/filter/on-6                     27369             43294 ns/op            2712 B/op         46 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/S_1s/mode/low/n/50/filter/off-6                    26073             43521 ns/op            2328 B/op         35 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/S_1s/mode/low/n/50/filter/on-6                     27082             44041 ns/op            2712 B/op         46 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/S_1s/mode/low/n/100/filter/off-6                   27130             43033 ns/op            2328 B/op         35 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/S_1s/mode/low/n/100/filter/on-6                    27238             45963 ns/op            2712 B/op         46 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/S_1s/mode/high/n/10/filter/off-6                   17398             59920 ns/op            9641 B/op         85 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/S_1s/mode/high/n/10/filter/on-6                    19642             58576 ns/op           10043 B/op         96 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/S_1s/mode/high/n/50/filter/off-6                   16836             69411 ns/op           16899 B/op        191 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/S_1s/mode/high/n/50/filter/on-6                    15745             74575 ns/op           18852 B/op        242 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/S_1s/mode/high/n/100/filter/off-6                  15838             75729 ns/op           24568 B/op        224 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/S_1s/mode/high/n/100/filter/on-6                   14222             88249 ns/op           28472 B/op        325 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/M_10s/mode/low/n/10/filter/off-6                   76893             15759 ns/op            2328 B/op         35 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/M_10s/mode/low/n/10/filter/on-6                    71029             15862 ns/op            2712 B/op         46 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/M_10s/mode/low/n/50/filter/off-6                   78991             14870 ns/op            2328 B/op         35 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/M_10s/mode/low/n/50/filter/on-6                    75038             15820 ns/op            2712 B/op         46 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/M_10s/mode/low/n/100/filter/off-6                  76822             14928 ns/op            2328 B/op         35 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/M_10s/mode/low/n/100/filter/on-6                   70675             15945 ns/op            2712 B/op         46 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/M_10s/mode/high/n/10/filter/off-6                    216           5365013 ns/op          878465 B/op        249 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/M_10s/mode/high/n/10/filter/on-6                     219           5613720 ns/op          878809 B/op        257 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/M_10s/mode/high/n/50/filter/off-6                    198           5518243 ns/op          894496 B/op        720 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/M_10s/mode/high/n/50/filter/on-6                     214           5526212 ns/op          896450 B/op        771 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/M_10s/mode/high/n/100/filter/off-6                   212           5575960 ns/op          913169 B/op       1211 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/M_10s/mode/high/n/100/filter/on-6                    213           5455661 ns/op          917199 B/op       1317 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/M_1s/mode/low/n/10/filter/off-6                     9055            126957 ns/op            2328 B/op         35 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/M_1s/mode/low/n/10/filter/on-6                      9003            129041 ns/op            2712 B/op         46 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/M_1s/mode/low/n/50/filter/off-6                     9541            128790 ns/op            2328 B/op         35 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/M_1s/mode/low/n/50/filter/on-6                      9008            138345 ns/op            2712 B/op         46 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/M_1s/mode/low/n/100/filter/off-6                    8307            131416 ns/op            2328 B/op         35 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/M_1s/mode/low/n/100/filter/on-6                     9716            127344 ns/op            2712 B/op         46 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/M_1s/mode/high/n/10/filter/off-6                     188           6381255 ns/op          878442 B/op        248 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/M_1s/mode/high/n/10/filter/on-6                      188           6404622 ns/op          878828 B/op        258 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/M_1s/mode/high/n/50/filter/off-6                     183           6382462 ns/op          894591 B/op        724 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/M_1s/mode/high/n/50/filter/on-6                      184           6498430 ns/op          896587 B/op        771 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/M_1s/mode/high/n/100/filter/off-6                    182           7023820 ns/op          913324 B/op       1217 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/M_1s/mode/high/n/100/filter/on-6                     188           6530578 ns/op          917144 B/op       1315 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/L_10s/mode/low/n/10/filter/off-6                   74360             15616 ns/op            2328 B/op         35 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/L_10s/mode/low/n/10/filter/on-6                    70076             15751 ns/op            2712 B/op         46 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/L_10s/mode/low/n/50/filter/off-6                   72958             15249 ns/op            2328 B/op         35 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/L_10s/mode/low/n/50/filter/on-6                    67712             16608 ns/op            2712 B/op         46 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/L_10s/mode/low/n/100/filter/off-6                  74818             16088 ns/op            2328 B/op         35 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/L_10s/mode/low/n/100/filter/on-6                   67858             16942 ns/op            2712 B/op         46 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/L_10s/mode/high/n/10/filter/off-6                     15          72866955 ns/op         6995700 B/op        742 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/L_10s/mode/high/n/10/filter/on-6                      14          72088928 ns/op         6996109 B/op        754 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/L_10s/mode/high/n/50/filter/off-6                     14          72530259 ns/op         7020243 B/op       1399 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/L_10s/mode/high/n/50/filter/on-6                      14          74322124 ns/op         7018561 B/op       1467 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/L_10s/mode/high/n/100/filter/off-6                    15          80435204 ns/op         7040436 B/op       2122 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/L_10s/mode/high/n/100/filter/on-6                     14          74227895 ns/op         7044650 B/op       2236 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/L_1s/mode/low/n/10/filter/off-6                     9904            124365 ns/op            2328 B/op         35 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/L_1s/mode/low/n/10/filter/on-6                      9783            125013 ns/op            2712 B/op         46 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/L_1s/mode/low/n/50/filter/off-6                     9517            125928 ns/op            2328 B/op         35 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/L_1s/mode/low/n/50/filter/on-6                      9812            126750 ns/op            2712 B/op         46 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/L_1s/mode/low/n/100/filter/off-6                    9892            124125 ns/op            2328 B/op         35 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/L_1s/mode/low/n/100/filter/on-6                     9775            129783 ns/op            2712 B/op         46 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/L_1s/mode/high/n/10/filter/off-6                      14          82792462 ns/op         6995701 B/op        742 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/L_1s/mode/high/n/10/filter/on-6                       12          85799337 ns/op         6996248 B/op        760 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/L_1s/mode/high/n/50/filter/off-6                      13          84305913 ns/op         7016539 B/op       1414 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/L_1s/mode/high/n/50/filter/on-6                       13          84959875 ns/op         7017878 B/op       1439 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/L_1s/mode/high/n/100/filter/off-6                     13          89242027 ns/op         7040447 B/op       2123 allocs/op
+BenchmarkRefresherStoreSnapshot/profile/L_1s/mode/high/n/100/filter/on-6                      10         119489556 ns/op         7045400 B/op       2268 allocs/op
+PASS
+ok      wb_test/internal/topcache       123.680s
+?       wb_test/scripts/producer        [no test files]

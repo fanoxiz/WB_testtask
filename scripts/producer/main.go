@@ -100,7 +100,7 @@ func main() {
 
 func defaultQueries() []string {
 	return []string{
-		"iphone 15 pro",
+		"Oneplus 10 Pro",
 		"wireless headphones",
 		"running shoes",
 		"laptop stand",
