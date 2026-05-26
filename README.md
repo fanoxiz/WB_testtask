@@ -175,12 +175,12 @@ curl -i -X DELETE "http://localhost:8080/api/v1/admin/stoplist/Oneplus 10 Pro"
 
 ```mermaid
 flowchart LR
-	K[Kafka topic: search.events] --> C[Consumer]
-	C -->|normalize + dedup| A[Sliding-window Aggregator]
-	A --> R[Refresher (каждые TOP_REFRESH_SECONDS)]
-	S[Stoplist Store (динамический)] --> R
-	R --> T[TopCache: atomic snapshot]
-	T --> H[HTTP API /api/v1/trends/top]
+  K["Kafka topic: search.events"] --> C["Consumer"]
+  C -->|normalize + dedup| A["Sliding-window Aggregator"]
+  A --> R["Refresher (каждые TOP_REFRESH_SECONDS)"]
+  S["Stoplist Store (динамический)"] --> R
+  R --> T["TopCache: atomic snapshot"]
+  T --> H["HTTP API /api/v1/trends/top"]
 ```
 
 Цель архитектуры - сделать чтение топа максимально быстрым, так как оно чаще записи
