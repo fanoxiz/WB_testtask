@@ -1,6 +1,11 @@
 package stoplist
 
-import "testing"
+import (
+	"fmt"
+	"testing"
+
+	"wb_test/internal/benchdata"
+)
 
 func TestStoplistAddRemoveContains(t *testing.T) {
 	s := New([]string{"  Hello  World "})
@@ -39,5 +44,43 @@ func TestStoplistList(t *testing.T) {
 	}
 	if items[0] != "a" || items[1] != "b" || items[2] != "c" {
 		t.Fatalf("list order = %v, want [a b c]", items)
+	}
+}
+
+func BenchmarkStoplistContains(b *testing.B) {
+	profiles := benchdata.Profiles()
+	for _, profile := range profiles {
+		b.Run(fmt.Sprintf("profile/%s/hit", profile.Name), func(b *testing.B) {
+			if testing.Short() && benchdata.IsHeavyProfile(profile) {
+				b.Skip("skip heavy profile in short mode")
+			}
+			words := benchdata.GenerateQueries(benchdata.MinInt(1000, profile.Queries))
+			s := New(words)
+			if len(words) == 0 {
+				b.Skip("no words")
+			}
+			word := words[len(words)/2]
+
+			b.ReportAllocs()
+			b.ResetTimer()
+			for i := 0; i < b.N; i++ {
+				_ = s.Contains(word)
+			}
+		})
+
+		b.Run(fmt.Sprintf("profile/%s/miss", profile.Name), func(b *testing.B) {
+			if testing.Short() && benchdata.IsHeavyProfile(profile) {
+				b.Skip("skip heavy profile in short mode")
+			}
+			words := benchdata.GenerateQueries(benchdata.MinInt(1000, profile.Queries))
+			s := New(words)
+			miss := "missing_word"
+
+			b.ReportAllocs()
+			b.ResetTimer()
+			for i := 0; i < b.N; i++ {
+				_ = s.Contains(miss)
+			}
+		})
 	}
 }
